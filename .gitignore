@@ -1,0 +1,15 @@
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Build, release, and coverage output
+/go-scan
+/go-scan.exe
+/go-scan_mac_arm64
+/dist/
+/out/
+/coverage.out
+
+# Local scan results
+result.txt

@@ -1,0 +1,40 @@
+name: Go dependency checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  modules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out Go manifests
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v4
+
+      - name: Check tool versions
+        run: |
+          go version
+          cosign version
+
+      - name: Validate module graph
+        run: |
+          go mod graph > /dev/null
+          git diff --exit-code -- go.mod go.sum
